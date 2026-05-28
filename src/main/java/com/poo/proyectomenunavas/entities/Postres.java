@@ -6,7 +6,6 @@ import lombok.*;
 @Entity
 @Table(name = "postres")
 @NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 

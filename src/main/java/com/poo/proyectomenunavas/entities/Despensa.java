@@ -14,7 +14,7 @@ import java.util.List;
 public class Despensa extends Base {
 
     @OneToOne
-    @JoinColumn(name = "fk_gerente", referencedColumnName = "cedula")
+    @JoinColumn(name = "fk_gerente")
     private Gerente gerente;
 
     @OneToMany(cascade = CascadeType.ALL)

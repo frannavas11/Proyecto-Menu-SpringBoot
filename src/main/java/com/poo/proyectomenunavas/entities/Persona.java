@@ -13,8 +13,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class Persona {
-    @Id
+public class Persona extends Base {
     protected String cedula;
     protected String nombre;
     protected String telefono;

@@ -5,6 +5,7 @@ import com.poo.proyectomenunavas.repositories.BaseRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
@@ -63,8 +64,7 @@ public abstract class BaseServiceImpl<E extends Base, ID extends Serializable>
     @Transactional
     public E update(ID id, E entity) throws Exception {
         try {
-            Optional<E> entityOptional = baseRepository.findById(id);
-            entityOptional.get();
+            baseRepository.findById(id).get();
             return baseRepository.save(entity);
         } catch (Exception e) {
             throw new Exception(e.getMessage());
