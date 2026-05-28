@@ -31,12 +31,12 @@ public class DataLoader implements CommandLineRunner {
         // Cargar Gerente por defecto si no existe ninguno
         if (gerenteRepository.count() == 0) {
             Gerente gerente = new Gerente();
-            gerente.setCedula("12345678");
-            gerente.setNombre("Juan Pérez");
-            gerente.setTelefono("261-456789");
-            gerente.setCorreo("juan.perez@restaurant.com");
-            gerente.setUsuario("juan");
-            gerente.setContrasenia("1234");
+            gerente.setCedula("4242356");
+            gerente.setNombre("Francisco Navas");
+            gerente.setTelefono("2622-662044");
+            gerente.setCorreo("francisnll1911@uncuyo.com");
+            gerente.setUsuario("francisco");
+            gerente.setContrasenia("4686");
             gerente = gerenteRepository.save(gerente);
 
             Despensa despensa = new Despensa();
@@ -48,25 +48,25 @@ public class DataLoader implements CommandLineRunner {
             gerenteRepository.save(gerente);
 
             // Agregar ingredientes iniciales
-            Ingrediente sal = new Ingrediente();
-            sal.setNombre("Sal");
-            sal.setStock(10);
-            sal.setDespensa(despensa);
-            ingredienteRepository.save(sal);
+            Ingrediente Tomate = new Ingrediente();
+            Tomate.setNombre("Tomate");
+            Tomate.setStock(10);
+            Tomate.setDespensa(despensa);
+            ingredienteRepository.save(Tomate);
 
-            Ingrediente pimienta = new Ingrediente();
-            pimienta.setNombre("Pimienta");
-            pimienta.setStock(5);
-            pimienta.setDespensa(despensa);
-            ingredienteRepository.save(pimienta);
+            Ingrediente Carne = new Ingrediente();
+            Carne.setNombre("Carne");
+            Carne.setStock(5);
+            Carne.setDespensa(despensa);
+            ingredienteRepository.save(Carne);
 
-            Ingrediente aceite = new Ingrediente();
-            aceite.setNombre("Aceite de Oliva");
-            aceite.setStock(8);
-            aceite.setDespensa(despensa);
-            ingredienteRepository.save(aceite);
+            Ingrediente cuis = new Ingrediente();
+            cuis.setNombre("Carne de cuis");
+            cuis.setStock(8);
+            cuis.setDespensa(despensa);
+            ingredienteRepository.save(cuis);
 
-            System.out.println("Datos iniciales cargados con éxito: Gerente 'Juan Pérez', Despensa (ID 1) y 3 Ingredientes.");
+            System.out.println("Datos iniciales cargados con éxito: Gerente 'Francisco Navas', Despensa (ID 1) y 3 Ingredientes.");
         }
     }
 }
