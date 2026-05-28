@@ -1,0 +1,24 @@
+package com.poo.proyectomenunavas.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "personas")
+@Inheritance(strategy = InheritanceType.JOINED)
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+public class Persona {
+    @Id
+    protected String cedula;
+    protected String nombre;
+    protected String telefono;
+    protected String correo;
+    protected String usuario = null;
+    protected String contrasenia = null;
+}
