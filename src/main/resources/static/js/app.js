@@ -183,11 +183,19 @@ function renderIngredients(ingredients) {
     let criticalCount = 0;
     
     ingredients.forEach(ing => {
+        const isCritical = ing.stock < 5;
+        if (isCritical) {
+            criticalCount++;
+        }
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td style="font-weight: 600; color: var(--ink-light);">#${ing.id}</td>
             <td style="font-weight: 500;">${ing.nombre}</td>
-            <td style="font-weight: 600;">${ing.stock} kg</td>
+            <td style="font-weight: 600;">
+                ${ing.stock} kg
+                ${isCritical ? '<span class="badge badge-danger" style="margin-left: 0.5rem;">Bajo Stock</span>' : ''}
+            </td>
             <td>
                 <div class="actions-cell">
                     <button class="btn-icon btn-edit" title="Corregir Pesada" onclick="openEditModal(${ing.id}, '${ing.nombre}', ${ing.stock})">
