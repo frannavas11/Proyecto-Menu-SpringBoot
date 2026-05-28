@@ -10,13 +10,17 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
+import org.hibernate.envers.Audited;
+
 @Entity
 @Table(name = "gerentes")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
+@Audited
 public class Gerente extends Persona{
     @OneToOne(mappedBy = "gerente", cascade = CascadeType.ALL)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Despensa despensa;
 }

@@ -6,12 +6,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import org.hibernate.envers.Audited;
+
 @Entity
 @Table(name = "ingredientes")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
+@Audited
 public class Ingrediente extends Base{
 
     @Column(name = "stock_kg", nullable = false)
@@ -22,5 +25,6 @@ public class Ingrediente extends Base{
 
     @ManyToOne
     @JoinColumn(name="id_despensa")
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Despensa despensa;
 }

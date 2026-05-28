@@ -18,4 +18,20 @@ public class IngredienteServiceImpl extends BaseServiceImpl <Ingrediente,Long> i
         super(baseRepository);
         this.ingredienteRepository = ingredienteRepository;
     }
+
+    @Override
+    public Ingrediente save(Ingrediente entity) throws Exception {
+        com.poo.proyectomenunavas.entities.Despensa despensa = new com.poo.proyectomenunavas.entities.Despensa();
+        despensa.setId(1L);
+        entity.setDespensa(despensa);
+        return super.save(entity);
+    }
+
+    @Override
+    public Ingrediente update(Long id, Ingrediente entity) throws Exception {
+        com.poo.proyectomenunavas.entities.Despensa despensa = new com.poo.proyectomenunavas.entities.Despensa();
+        despensa.setId(1L);
+        entity.setDespensa(despensa);
+        return super.update(id, entity);
+    }
 }

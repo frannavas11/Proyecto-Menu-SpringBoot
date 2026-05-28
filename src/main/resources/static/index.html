@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despensa de Ramos Generales | Libro de Registro</title>
+    <!-- Google Fonts for Vintage Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Classic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Vintage Style Sheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header - Cartel del Viejo Almacén -->
+        <header id="main-header">
+            <div class="brand-section">
+                <h1><i class="fa-solid fa-store"></i> despensitu</h1>
+                <p>— LIBRO DE REGISTRO Y CONTROL DE INVENTARIO —</p>
+            </div>
+            
+            <div class="manager-card" id="manager-card">
+                <div class="manager-avatar" id="manager-avatar">
+                    G
+                </div>
+                <div class="manager-info">
+                    <div class="manager-title">Encargado / Gerente</div>
+                    <div class="manager-name" id="manager-name">Cargando...</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="main-grid">
+            
+            <!-- Left Panel: Inventory Registry Sheet -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-scroll"></i> Hoja de Existencias
+                    </div>
+                    <button class="btn-primary" id="btn-open-add">
+                        <i class="fa-solid fa-plus-square"></i> Registrar Ingrediente
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">Nro.</th>
+                                <th>Detalle del Ingrediente</th>
+                                <th>Peso Neto (kg)</th>
+                                <th style="width: 130px; text-align: center;">Operaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ingredients-tbody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--ink-light); font-style: italic;">
+                                    <i class="fa-solid fa-pen-fancy fa-spin"></i> Abriendo libro contable...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Panel: Side Stats / Almacen Resumen -->
+            <div class="panel" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="panel-title" style="font-size: 1.25rem;">
+                    <i class="fa-solid fa-file-invoice"></i> Resumen de Cuenta
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-label">Despensa Nro.</div>
+                    <div class="stat-value" id="despensa-info" style="font-size: 1.4rem; font-family: 'Special Elite';">#1</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Total Artículos</div>
+                    <div class="stat-value" id="total-ingredients-count">0</div>
+                </div>
+
+                <div class="stat-box" style="border-color: var(--stamp-red);">
+                    <div class="stat-label" style="color: var(--stamp-red);">Faltas de Stock</div>
+                    <div class="stat-value" id="critical-ingredients-count" style="color: var(--stamp-red);">0</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal: Register Ingrediente -->
+    <div class="modal" id="modal-add">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fa-solid fa-file-signature"></i> Nuevo Registro</h3>
+                <button class="modal-close" onclick="closeModal('modal-add')">&times;</button>
+            </div>
+            <form id="form-add">
+                <div class="form-group">
+                    <label for="add-nombre">Nombre del Ingrediente</label>
+                    <input type="text" id="add-nombre" required placeholder="Ej. Harina de Trigo">
+                </div>
+                <div class="form-group">
+                    <label for="add-stock">Cantidad de Stock (kg)</label>
+                    <input type="number" id="add-stock" required min="0" placeholder="Ej. 10">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modal-add')">Anular</button>
+                    <button type="submit" class="btn-primary">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Stock -->
+    <div class="modal" id="modal-edit">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fa-solid fa-scale-balanced"></i> Corregir Pesada</h3>
+                <button class="modal-close" onclick="closeModal('modal-edit')">&times;</button>
+            </div>
+            <form id="form-edit">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-nombre">Detalle del Artículo</label>
+                    <input type="text" id="edit-nombre" readonly style="opacity: 0.8; background: var(--bg-cream); border-style: dotted;">
+                </div>
+                <div class="form-group">
+                    <label for="edit-stock">Nuevo Peso de Stock (kg)</label>
+                    <input type="number" id="edit-stock" required min="0" placeholder="Ej. 15">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Anular</button>
+                    <button type="submit" class="btn-primary">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Confirm Delete -->
+    <div class="modal" id="modal-delete">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title" style="color: var(--stamp-red);"><i class="fa-solid fa-eraser"></i> Tachar Registro</h3>
+                <button class="modal-close" onclick="closeModal('modal-delete')">&times;</button>
+            </div>
+            <p style="color: var(--ink-light); margin-bottom: 1.5rem;" id="delete-prompt">¿Desea eliminar este registro del libro contable?</p>
+            <input type="hidden" id="delete-id">
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-delete')">Conservar</button>
+                <button type="button" class="btn-primary" style="background: var(--stamp-red); border-color: var(--stamp-red);" id="btn-confirm-delete">Tachar Registro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container (Sellos) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

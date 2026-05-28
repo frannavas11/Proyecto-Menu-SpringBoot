@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import org.hibernate.envers.Audited;
+
 @Entity
 @Table(name = "personas")
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -13,6 +15,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
+@Audited
 public class Persona extends Base {
     protected String cedula;
     protected String nombre;
