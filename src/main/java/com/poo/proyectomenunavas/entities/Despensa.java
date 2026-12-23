@@ -1,10 +1,11 @@
 package com.poo.proyectomenunavas.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import java.util.List;
-
 import org.hibernate.envers.Audited;
+
+import java.util.List;
 
 @Entity
 @Table(name = "despensa")
@@ -17,7 +18,7 @@ public class Despensa extends Base {
 
     @OneToOne
     @JoinColumn(name = "fk_gerente")
-    @com.fasterxml.jackson.annotation.JsonIgnore
+    @JsonIgnore
     private Gerente gerente;
 
     @OneToMany(mappedBy = "despensa", cascade = CascadeType.ALL)

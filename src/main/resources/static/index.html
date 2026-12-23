@@ -3,168 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Despensa de Ramos Generales | Libro de Registro</title>
-    <!-- Google Fonts for Vintage Typography -->
+    <title>Dispensitu | Libro de Registro y Control de Inventario</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23482315'/%3E%3Cpath d='M9.5 18.5C6.8 18.5 5 16.6 5 14.2C5 12 6.7 10.2 8.9 10.1C9.7 7.6 12.1 6 15.9 6C19.7 6 22.1 7.6 22.9 10.1C25.1 10.2 26.8 12 26.8 14.2C26.8 16.6 25 18.5 22.3 18.5H21.8V24.5C21.8 25.1 21.3 25.5 20.8 25.5H11C10.5 25.5 10 25.1 10 24.5V18.5H9.5Z' fill='%23FFFCF8'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Classic Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Main Vintage Style Sheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
+    <!-- Sutiles detalles decorativos de fondo -->
+    <div class="bg-decor bg-decor-bottom-right" aria-hidden="true">
+        <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M360 180V24C295 72 222 108 135 138C76 158 32 170 0 180H360Z" fill="#E8D1B7" fill-opacity="0.72"/>
+            <path d="M360 180V58C302 98 232 132 152 158C112 171 80 177 52 180H360Z" fill="#482315"/>
+        </svg>
+    </div>
+
+    <div class="bg-leaf bg-leaf-left-1" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 38C10 22 22 10 38 10C38 26 26 38 10 38Z"/>
+            <path d="M10 38L34 14"/>
+            <path d="M20 28L20 20"/>
+            <path d="M27 21L21 21"/>
+        </svg>
+    </div>
+
+    <div class="bg-leaf bg-leaf-right-1" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 38C10 22 22 10 38 10C38 26 26 38 10 38Z"/>
+            <path d="M10 38L34 14"/>
+        </svg>
+    </div>
+
     <div class="container">
-        
-        <!-- Header - Cartel del Viejo Almacén -->
-        <header id="main-header">
-            <div class="brand-section">
-                <h1><i class="fa-solid fa-store"></i> despensitu</h1>
-                <p>— LIBRO DE REGISTRO Y CONTROL DE INVENTARIO —</p>
+
+        <!-- Encabezado Principal -->
+        <header id="main-header" class="hero-header">
+            <!-- Curva orgánica izquierda -->
+            <div class="header-wave-left" aria-hidden="true">
+                <svg viewBox="0 0 220 240" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0H126C86 42 28 74 28 122C28 168 98 198 205 240H0V0Z" fill="#E8D1B7" fill-opacity="0.78"/>
+                    <path d="M0 0H102C64 40 12 72 12 120C12 164 78 196 154 240H0V0Z" fill="#482315"/>
+                </svg>
             </div>
-            
-            <div class="manager-card" id="manager-card">
-                <div class="manager-avatar" id="manager-avatar">
-                    G
+
+            <!-- Ilustración gastronómica sutil derecha -->
+            <div class="header-illustration-right" aria-hidden="true">
+                <svg viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28 185C56 158 98 144 148 148C172 150 188 158 200 166V185H28Z" fill="#F1E1CE" fill-opacity="0.65"/>
+                    <!-- Gorro de chef -->
+                    <g transform="translate(88, 12) rotate(7)">
+                        <path d="M22 48C11 48 4 40 4 30C4 21 11 14 20 14C23 6 31 2 40 2C49 2 57 6 60 14C69 14 76 21 76 30C76 40 69 48 58 48V68H22V48Z" fill="#F3E5D4" stroke="#CEB396" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M22 60H58" stroke="#CEB396" stroke-width="2"/>
+                        <path d="M32 34V47M40 31V47M48 34V47" stroke="#D8C1A8" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+                    <!-- Espátula y cuchara cruzadas -->
+                    <g stroke="#CEB396" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Espátula -->
+                        <path d="M46 95L62 79L86 103L70 119L46 95Z" fill="#F3E5D4"/>
+                        <path d="M58 91L70 103M65 84L77 96" stroke="#D8C1A8" stroke-width="1.8"/>
+                        <path d="M78 111L136 169" stroke-width="6.5" stroke="#EEDBC6"/>
+                        <path d="M78 111L136 169" stroke-width="2.2" stroke="#CEB396"/>
+                        <!-- Cuchara -->
+                        <ellipse cx="144" cy="96" rx="14" ry="20" transform="rotate(42 144 96)" fill="#F3E5D4"/>
+                        <path d="M130 111L72 169" stroke-width="6.5" stroke="#EEDBC6"/>
+                        <path d="M130 111L72 169" stroke-width="2.2" stroke="#CEB396"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="header-content">
+                <div class="brand-lockup">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.5 18.5C6.8 18.5 5 16.6 5 14.2C5 12 6.7 10.2 8.9 10.1C9.7 7.6 12.1 6 15.9 6C19.7 6 22.1 7.6 22.9 10.1C25.1 10.2 26.8 12 26.8 14.2C26.8 16.6 25 18.5 22.3 18.5H21.8V24.5C21.8 25.1 21.3 25.5 20.8 25.5H11C10.5 25.5 10 25.1 10 24.5V18.5H9.5Z" fill="#FFFCF8"/>
+                            <path d="M10.5 22H21.3" stroke="#482315" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="brand-divider" aria-hidden="true"></span>
+                    <h1 class="brand-name">Dispensitu</h1>
                 </div>
-                <div class="manager-info">
-                    <div class="manager-title">Encargado / Gerente</div>
-                    <div class="manager-name" id="manager-name">Cargando...</div>
+
+                <p class="brand-subtitle">— LIBRO DE REGISTRO Y CONTROL DE INVENTARIO —</p>
+
+                <div class="manager-wrapper">
+                    <button type="button" class="manager-pill" id="manager-card" aria-expanded="false" aria-controls="manager-popover">
+                        <span class="manager-avatar" id="manager-avatar">G</span>
+                        <span class="manager-info">
+                            <span class="manager-role">ENCARGADO / GERENTE</span>
+                            <span class="manager-name" id="manager-name">Cargando...</span>
+                        </span>
+                        <svg class="manager-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 7.5L10 12.5L15 7.5"/>
+                        </svg>
+                    </button>
+
+                    <div class="manager-popover" id="manager-popover" role="region" aria-label="Información del encargado" hidden>
+                        <div class="popover-row">
+                            <span class="popover-label">Usuario</span>
+                            <span class="popover-value" id="manager-username">—</span>
+                        </div>
+                        <div class="popover-row">
+                            <span class="popover-label">Correo</span>
+                            <span class="popover-value" id="manager-email">—</span>
+                        </div>
+                        <div class="popover-row">
+                            <span class="popover-label">Teléfono</span>
+                            <span class="popover-value" id="manager-phone">—</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <!-- Main Workspace Grid -->
-        <div class="main-grid">
-            
-            <!-- Left Panel: Inventory Registry Sheet -->
-            <div class="panel">
-                <div class="panel-header">
-                    <div class="panel-title">
-                        <i class="fa-solid fa-scroll"></i> Hoja de Existencias
+        <!-- Grid Principal -->
+        <main class="main-grid">
+
+            <!-- Panel Izquierdo: Hoja de Existencias -->
+            <section class="card inventory-card" aria-labelledby="inventory-heading">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <span class="section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                <path d="m3.3 7 8.7 5 8.7-5"/>
+                                <path d="M12 22V12"/>
+                            </svg>
+                        </span>
+                        <h2 id="inventory-heading" class="card-title">Hoja de Existencias</h2>
                     </div>
-                    <button class="btn-primary" id="btn-open-add">
-                        <i class="fa-solid fa-plus-square"></i> Registrar Ingrediente
+
+                    <button type="button" class="btn btn-primary" id="btn-open-add">
+                        <span class="btn-plus-box" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <path d="M8 3.5V12.5M3.5 8H12.5"/>
+                            </svg>
+                        </span>
+                        <span>Registrar Ingrediente</span>
                     </button>
                 </div>
 
-                <div class="table-container">
-                    <table>
+                <div class="table-wrapper">
+                    <table class="inventory-table">
                         <thead>
                             <tr>
-                                <th style="width: 80px;">Nro.</th>
-                                <th>Detalle del Ingrediente</th>
-                                <th>Peso Neto (kg)</th>
-                                <th style="width: 130px; text-align: center;">Operaciones</th>
+                                <th class="col-id">NRO.</th>
+                                <th class="col-name">DETALLE DEL INGREDIENTE</th>
+                                <th class="col-stock">PESO NETO (KG)</th>
+                                <th class="col-actions">OPERACIONES</th>
                             </tr>
                         </thead>
                         <tbody id="ingredients-tbody">
                             <tr>
-                                <td colspan="4" style="text-align: center; color: var(--ink-light); font-style: italic;">
-                                    <i class="fa-solid fa-pen-fancy fa-spin"></i> Abriendo libro contable...
+                                <td colspan="4" class="table-state">
+                                    Cargando registros del inventario...
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <!-- Right Panel: Side Stats / Almacen Resumen -->
-            <div class="panel" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                <div class="panel-title" style="font-size: 1.25rem;">
-                    <i class="fa-solid fa-file-invoice"></i> Resumen de Cuenta
+            <!-- Panel Derecho: Resumen de Cuenta -->
+            <aside class="card summary-card" aria-labelledby="summary-heading">
+                <div class="summary-header">
+                    <span class="section-icon section-icon-doc" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                            <path d="M14 2v6h6"/>
+                            <path d="M8 13h8"/>
+                            <path d="M8 17h5"/>
+                            <path d="M8 9h2"/>
+                        </svg>
+                    </span>
+                    <h2 id="summary-heading" class="card-title summary-title">Resumen de Cuenta</h2>
                 </div>
-                
-                <div class="stat-box">
-                    <div class="stat-label">Despensa Nro.</div>
-                    <div class="stat-value" id="despensa-info" style="font-size: 1.4rem; font-family: 'Special Elite';">#1</div>
+
+                <div class="kpi-stack">
+                    <div class="kpi-card">
+                        <span class="kpi-label">DESPENSA NRO.</span>
+                        <span class="kpi-value" id="despensa-info">#1</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">TOTAL ARTÍCULOS</span>
+                        <span class="kpi-value" id="total-ingredients-count">0</span>
+                    </div>
+
+                    <div class="kpi-card kpi-card-alert" id="critical-kpi-card">
+                        <span class="kpi-alert-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+                                <path d="M12 9v4" stroke="#FDF0EE" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="12" cy="17" r="1.2" fill="#FDF0EE"/>
+                            </svg>
+                        </span>
+                        <div class="kpi-alert-body">
+                            <span class="kpi-label">FALTAS DE STOCK</span>
+                            <span class="kpi-value" id="critical-ingredients-count">0</span>
+                        </div>
+                    </div>
                 </div>
+            </aside>
 
-                <div class="stat-box">
-                    <div class="stat-label">Total Artículos</div>
-                    <div class="stat-value" id="total-ingredients-count">0</div>
-                </div>
-
-                <div class="stat-box" style="border-color: var(--stamp-red);">
-                    <div class="stat-label" style="color: var(--stamp-red);">Faltas de Stock</div>
-                    <div class="stat-value" id="critical-ingredients-count" style="color: var(--stamp-red);">0</div>
-                </div>
-            </div>
-
-        </div>
-
+        </main>
     </div>
 
-    <!-- Modal: Register Ingrediente -->
-    <div class="modal" id="modal-add">
+    <!-- Modal: Registrar Ingrediente -->
+    <div class="modal" id="modal-add" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title"><i class="fa-solid fa-file-signature"></i> Nuevo Registro</h3>
-                <button class="modal-close" onclick="closeModal('modal-add')">&times;</button>
+                <h3 id="modal-add-title" class="modal-title">Registrar Ingrediente</h3>
+                <button type="button" class="modal-close" data-close-modal="modal-add" aria-label="Cerrar">&times;</button>
             </div>
-            <form id="form-add">
+            <form id="form-add" novalidate>
                 <div class="form-group">
-                    <label for="add-nombre">Nombre del Ingrediente</label>
-                    <input type="text" id="add-nombre" required placeholder="Ej. Harina de Trigo">
+                    <label for="add-nombre">Nombre del ingrediente</label>
+                    <input type="text" id="add-nombre" required maxlength="100" placeholder="Ej. Harina de Trigo 0000" autocomplete="off">
                 </div>
                 <div class="form-group">
-                    <label for="add-stock">Cantidad de Stock (kg)</label>
-                    <input type="number" id="add-stock" required min="0" placeholder="Ej. 10">
+                    <label for="add-stock">Peso neto en stock (kg)</label>
+                    <input type="number" id="add-stock" required min="0" step="1" placeholder="Ej. 10" inputmode="numeric">
                 </div>
                 <div class="modal-actions">
-                    <button type="button" class="btn-secondary" onclick="closeModal('modal-add')">Anular</button>
-                    <button type="submit" class="btn-primary">Registrar</button>
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-add">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Registro</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal: Edit Stock -->
-    <div class="modal" id="modal-edit">
+    <!-- Modal: Editar Stock -->
+    <div class="modal" id="modal-edit" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title"><i class="fa-solid fa-scale-balanced"></i> Corregir Pesada</h3>
-                <button class="modal-close" onclick="closeModal('modal-edit')">&times;</button>
+                <h3 id="modal-edit-title" class="modal-title">Actualizar Existencia</h3>
+                <button type="button" class="modal-close" data-close-modal="modal-edit" aria-label="Cerrar">&times;</button>
             </div>
-            <form id="form-edit">
+            <form id="form-edit" novalidate>
                 <input type="hidden" id="edit-id">
                 <div class="form-group">
-                    <label for="edit-nombre">Detalle del Artículo</label>
-                    <input type="text" id="edit-nombre" readonly style="opacity: 0.8; background: var(--bg-cream); border-style: dotted;">
+                    <label for="edit-nombre">Detalle del ingrediente</label>
+                    <input type="text" id="edit-nombre" readonly class="input-readonly">
                 </div>
                 <div class="form-group">
-                    <label for="edit-stock">Nuevo Peso de Stock (kg)</label>
-                    <input type="number" id="edit-stock" required min="0" placeholder="Ej. 15">
+                    <label for="edit-stock">Nuevo peso neto (kg)</label>
+                    <input type="number" id="edit-stock" required min="0" step="1" placeholder="Ej. 15" inputmode="numeric">
                 </div>
                 <div class="modal-actions">
-                    <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Anular</button>
-                    <button type="submit" class="btn-primary">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Stock</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal: Confirm Delete -->
-    <div class="modal" id="modal-delete">
-        <div class="modal-content" style="max-width: 400px;">
+    <!-- Modal: Confirmar Eliminación -->
+    <div class="modal" id="modal-delete" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title">
+        <div class="modal-content modal-content-sm">
             <div class="modal-header">
-                <h3 class="modal-title" style="color: var(--stamp-red);"><i class="fa-solid fa-eraser"></i> Tachar Registro</h3>
-                <button class="modal-close" onclick="closeModal('modal-delete')">&times;</button>
+                <h3 id="modal-delete-title" class="modal-title modal-title-danger">Eliminar Registro</h3>
+                <button type="button" class="modal-close" data-close-modal="modal-delete" aria-label="Cerrar">&times;</button>
             </div>
-            <p style="color: var(--ink-light); margin-bottom: 1.5rem;" id="delete-prompt">¿Desea eliminar este registro del libro contable?</p>
+            <p class="modal-description" id="delete-prompt">¿Desea eliminar este ingrediente del inventario?</p>
             <input type="hidden" id="delete-id">
             <div class="modal-actions">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-delete')">Conservar</button>
-                <button type="button" class="btn-primary" style="background: var(--stamp-red); border-color: var(--stamp-red);" id="btn-confirm-delete">Tachar Registro</button>
+                <button type="button" class="btn btn-secondary" data-close-modal="modal-delete">Conservar</button>
+                <button type="button" class="btn btn-danger" id="btn-confirm-delete">Eliminar</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Container (Sellos) -->
-    <div class="toast-container" id="toast-container"></div>
+    <!-- Notificaciones Toast -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-    <!-- Main JavaScript Logic -->
     <script src="js/app.js"></script>
 </body>
 </html>

@@ -38,3 +38,14 @@ out/
 
 ### Environment Variables ###
 .env
+.env.*
+!.env.example
+
+### Database & Logs ###
+*.mv.db
+*.trace.db
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db

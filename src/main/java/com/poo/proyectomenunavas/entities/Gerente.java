@@ -1,5 +1,6 @@
 package com.poo.proyectomenunavas.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
@@ -8,8 +9,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-
 import org.hibernate.envers.Audited;
 
 @Entity
@@ -19,8 +18,9 @@ import org.hibernate.envers.Audited;
 @Getter
 @Setter
 @Audited
-public class Gerente extends Persona{
+public class Gerente extends Persona {
+
     @OneToOne(mappedBy = "gerente", cascade = CascadeType.ALL)
-    @com.fasterxml.jackson.annotation.JsonIgnore
+    @JsonIgnore
     private Despensa despensa;
 }

@@ -1,12 +1,12 @@
 package com.poo.proyectomenunavas.entities.audit;
 
 import com.poo.proyectomenunavas.config.CustomRevisionListener;
+import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.envers.RevisionEntity;
 import org.hibernate.envers.RevisionNumber;
 import org.hibernate.envers.RevisionTimestamp;
-import lombok.Data;
 
-import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -32,4 +32,6 @@ public class Revision implements Serializable {
     @RevisionTimestamp
     private Date date;
 
+    @Column(name = "REVISION_ACTOR", length = 100)
+    private String actor;
 }

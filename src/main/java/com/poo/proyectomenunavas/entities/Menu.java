@@ -2,6 +2,7 @@ package com.poo.proyectomenunavas.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.envers.Audited;
 import java.util.List;
 
 @Entity
@@ -10,6 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Setter
+@Audited
 public class Menu extends Base {
 
     @ManyToOne

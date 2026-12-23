@@ -2,6 +2,7 @@ package com.poo.proyectomenunavas.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.envers.Audited;
 
 @Entity
 @Table(name = "alimento")
@@ -10,7 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 @Getter
 @Setter
-
+@Audited
 public class Alimento extends Base {
 
     private String nombre;

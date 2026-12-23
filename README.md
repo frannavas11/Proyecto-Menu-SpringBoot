@@ -1,152 +1,127 @@
-# despensitu - Libro de Registro, Control de Inventario y Gestión de Restaurante
+# despensitu — Control de Inventario y Auditoría con Spring Boot
 
-Este proyecto representa una aplicación web full-stack premium para la administración unificada de un establecimiento gastronómico. Combina el control físico de existencias (despensa e ingredientes), la planificación técnica (chef y recetas), la estructuración del menú comercial (alimentos categorizados) y el flujo operativo de salón (meseros, clientes y pedidos).
-
-La arquitectura del sistema destaca por su alto nivel de desacoplamiento en el backend mediante un patrón genérico de cuatro capas en **Spring Boot**, y una experiencia de usuario vintage inspirada en los almacenes tradicionales ("Viejo Almacén de Ramos Generales") implementada como una **Single Page Application (SPA)** estática en el frontend.
+Aplicación web en **Spring Boot (Java 17)** orientada al control de inventario de despensa en un establecimiento gastronómico, con trazabilidad histórica de cambios mediante **Hibernate Envers** y una interfaz web estática (HTML/CSS/JS) servida desde el propio backend.
 
 ---
 
-## Estructura de Clases y Modelo de Datos (UML)
+## Alcance actual del proyecto
 
-El diseño orientado a objetos y relacional del sistema se visualiza en el siguiente diagrama de clases de Mermaid, reflejando el uso avanzado de herencia, relaciones de base de datos complejas y persistencia de auditoría:
+Para mantener total transparencia entre el modelo de datos y la funcionalidad expuesta:
 
-<img width="1336" height="842" alt="image" src="https://github.com/user-attachments/assets/c62ca8c0-4dfa-4539-8f9d-b6f4ed167369" />
+* **Módulos con API REST y/o UI activa:** `Ingrediente` (CRUD completo desde la web y API), `Despensa` y `Gerente` (API REST + carga inicial de desarrollo).
+* **Módulos modelados en capa de dominio y persistencia (`entities` + `repositories`):** `Persona`, `Empleado`, `Chef`, `Mesero`, `Cliente`, `Alimento` (`PlatoFuerte`, `Bebida`, `Postres`, `Adicionales`), `Menu`, `Pedido` y `Receta`. Están listos con mapeo JPA, herencia `JOINED` y `@Audited` para extender servicios y controladores siguiendo el patrón `Base*`.
 
+---
 
-## Estructura del Repositorio
+## Arquitectura en capas (Patrón `Base*`)
 
-El proyecto se encuentra organizado en una única estructura integrada donde el backend sirve tanto los endpoints REST como la interfaz web cliente:
+El backend sigue una arquitectura en capas desacoplada con clases base genéricas para evitar código repetitivo en operaciones CRUD:
 
 ```text
-Proyecto-Menu-Navas/
-├── .env                            # Configuración local de variables de entorno
-├── build.gradle                    # Dependencias, plugins y compilación (Spring Boot 4.0.6, Java 17)
-├── gradlew / gradlew.bat           # Wrappers de compilación y ejecución de Gradle
-├── src/
-│   ├── main/
-│   │   ├── java/com/poo/proyectomenunavas/
-│   │   │   ├── config/             # Carga inicial de datos (DataLoader) e interceptores de auditoría
-│   │   │   ├── controllers/        # Controladores REST con arquitectura genérica extensible
-│   │   │   ├── entities/           # Modelos JPA, herencias y especificación de auditoría (Hibernate Envers)
-│   │   │   ├── repositories/       # Abstracción de acceso a datos con Spring Data JPA
-│   │   │   └── services/           # Capa de servicios y lógica transaccional de negocio
-│   │   └── resources/
-│   │       ├── application.properties # Configuración del framework y motor de BD H2
-│   │       └── static/             # Frontend SPA (HTML5, Vanilla JS, CSS3 Vintage)
-│   │           ├── css/styles.css  # Diseño visual y sistema de estilos vintage
-│   │           ├── js/app.js       # Orquestador del DOM y consumos de API REST (Fetch)
-│   │           └── index.html      # Lienzo de la interfaz del Libro de Registro
-│   └── test/                       # Suite de pruebas unitarias y de carga de contexto
+src/main/java/com/poo/proyectomenunavas/
+├── config/
+│   ├── CustomRevisionListener.java   # Completa metadatos de auditoría (actor) en cada revisión Envers
+│   └── DataLoader.java               # Carga inicial en perfil dev (Gerente, Despensa #1 y 3 ingredientes)
+├── controllers/
+│   ├── BaseController.java           # Contrato REST genérico con @Valid
+│   ├── BaseControllerImpl.java       # Implementación genérica (GET, /paged, /{id}, POST, PUT, DELETE)
+│   ├── GlobalExceptionHandler.java   # Manejo centralizado de errores (400, 404, 500)
+│   ├── IngredienteController.java
+│   ├── DespensaController.java
+│   └── GerenteController.java
+├── entities/
+│   ├── Base.java                     # @MappedSuperclass con ID autoincremental (Long)
+│   ├── audit/Revision.java           # Entidad @RevisionEntity mapeada a REVISION_INFO
+│   └── ...                           # Entidades de dominio con herencia JOINED y @Audited
+├── repositories/
+│   ├── BaseRepository.java           # @NoRepositoryBean que extiende JpaRepository
+│   └── ...                           # Repositorios Spring Data JPA
+└── services/
+    ├── BaseService.java / BaseServiceImpl.java
+    └── IngredienteService*, DespensaService*, GerenteService*
 ```
 
 ---
 
-## Arquitectura y Tecnologías Utilizadas
+## Modelo relacional y herencia (`JOINED`)
 
-### Backend (Capa Servidora)
-*   **Lenguaje y JDK:** Java 17 (configurado vía Gradle Toolchain).
-*   **Framework Principal:** Spring Boot 4.0.6.
-*   **Acceso a Datos y Persistencia:** Spring Data JPA con Hibernate ORM.
-*   **Auditoría de Datos:** Hibernate Envers (v7.2.12.Final) para el registro histórico detallado de transacciones sensibles.
-*   **Base de Datos:** H2 Database Engine (Configurada en memoria RAM para agilizar pruebas).
-*   **Reducción de Boilerplate:** Project Lombok para la generación dinámica de getters, setters y constructores.
-*   **Validaciones:** Jakarta Validation (Bean Validation) para la consistencia en el mapeo de cargas.
+El dominio utiliza `@Inheritance(strategy = InheritanceType.JOINED)` en dos jerarquías principales para preservar la normalización relacional y evitar tablas con columnas nulas:
 
-### Frontend (Capa Cliente)
-*   **Estrategia:** Single Page Application (SPA) integrada, servida estáticamente por Tomcat embebido desde el classpath de recursos.
-*   **Estructura y Lógica:** HTML5 semántico y JavaScript Moderno (Vanilla ES6) estructurado mediante llamadas asíncronas asiladas.
-*   **Estilado y Apariencia:** CSS3 puro con un diseño vintage reminiscente de los antiguos registros contables en papel de almacén.
-*   **Tipografías de Diseño:** Carga dinámica desde Google Fonts (*Playfair Display*, *Special Elite*, *Courier Prime*).
-*   **Iconografía:** FontAwesome v6 para la señalización visual.
-*   **Consumo de red:** Fetch API nativa.
+* **Personas:** `Persona` → `Empleado` (`Chef`, `Mesero`), `Gerente`, `Cliente`.
+* **Alimentos:** `Alimento` → `PlatoFuerte`, `Bebida`, `Postres`, `Adicionales`.
+
+<img width="1336" height="842" alt="Diagrama UML del modelo de datos" src="https://github.com/user-attachments/assets/c62ca8c0-4dfa-4539-8f9d-b6f4ed167369" />
 
 ---
 
-## Requisitos del Sistema
+## Trazabilidad y auditoría (Hibernate Envers)
 
-Para compilar y ejecutar este proyecto localmente, es necesario contar con:
-1.  **Java Development Kit (JDK):** Versión 17 o superior.
-2.  **Sistema Operativo:** Windows, macOS o Linux con soporte para terminales de comandos.
+Todas las entidades del dominio están anotadas con `@Audited`. Cada inserción, modificación o borrado transaccional genera:
+
+1. Una entrada en las tablas espejo `*_aud` (por ejemplo, `ingredientes_aud`, `despensa_aud`, `personas_aud`).
+2. Una revisión en `REVISION_INFO` (`Revision.java`) con número de revisión, marca temporal (`REVISION_DATE`) y actor (`REVISION_ACTOR`, completado por `CustomRevisionListener`).
+3. **Protección de datos sensibles:** el campo `contrasenia` en `Persona` está marcado con `@NotAudited` (no se persiste en `personas_aud`) y `@JsonProperty(access = WRITE_ONLY)` (nunca se serializa en respuestas REST).
 
 ---
 
-## Guía de Ejecución Local
+## Validaciones y seguridad básica
 
-Siga los siguientes pasos en su terminal para iniciar la aplicación:
+* **Bean Validation en backend:** `Ingrediente` valida `@NotBlank`, `@Size(max = 100)`, `@Pattern` (impide nombres puramente numéricos) y `@Min(0)` en `stock`, activado vía `@Valid` en `BaseControllerImpl` y respuestas estructuradas en `GlobalExceptionHandler`.
+* **Reglas de negocio en servicio:** `IngredienteServiceImpl` normaliza nombres, impide duplicados (case-insensitive) y `BaseServiceImpl.update()` fuerza el `id` recibido en la URL.
+* **CORS configurable:** restringido por defecto a `http://localhost:8080` mediante `app.cors.allowed-origins` (`CORS_ALLOWED_ORIGINS`).
+* **Frontend seguro contra XSS:** `app.js` renderiza los datos de la tabla mediante `textContent` y listeners DOM en lugar de interpolar strings en `innerHTML`.
+* **Nota:** este proyecto no incluye autenticación/autorización (Spring Security) por tratarse de una aplicación académica/local de demostración.
 
-### 1. Iniciar la Aplicación Full-Stack
-Sitúese en la raíz del proyecto e inicie el servidor de desarrollo de Spring Boot utilizando el Gradle Wrapper:
+---
 
-**En Windows (PowerShell / CMD):**
+## Endpoints REST (`/api/v1`)
+
+Los 3 controladores activos extienden `BaseControllerImpl` y exponen el conjunto estándar de operaciones CRUD:
+
+| Recurso | Ruta base | Métodos disponibles |
+| :--- | :--- | :--- |
+| **Ingredientes** | `/api/v1/ingredientes` | `GET`, `GET /paged`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| **Despensas** | `/api/v1/despensas` | `GET`, `GET /paged`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| **Gerentes** | `/api/v1/gerentes` | `GET`, `GET /paged`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+
+---
+
+## Stack técnico
+
+* **Java 17** (Gradle Toolchain) + **Spring Boot 4.0.6**
+* **Spring Data JPA** + **Hibernate ORM / Hibernate Envers**
+* **Jakarta Bean Validation** (`spring-boot-starter-validation`)
+* **H2 Database** (en memoria) + **Lombok**
+* **Frontend estático:** HTML5, CSS3 y JavaScript (Vanilla ES6 + Fetch API) en `src/main/resources/static/`
+
+---
+
+## Ejecución local y pruebas
+
+### Requisitos
+* JDK 17 o superior.
+* Opcional: copiar `.env.example` a `.env` si deseás sobreescribir variables (`SPRING_PROFILES_ACTIVE`, `DB_URL`, `SERVER_PORT`, `CORS_ALLOWED_ORIGINS`).
+
+### Levantar la aplicación
 ```powershell
+# Windows (PowerShell / CMD)
 .\gradlew.bat bootRun
 ```
-
-**En Linux / macOS:**
 ```bash
-chmod +x gradlew
+# Linux / macOS
 ./gradlew bootRun
 ```
 
-El servidor integrado Tomcat se iniciará en el puerto **8080** (o el especificado en el archivo `.env`). 
+El perfil `dev` está activo por defecto (`application.properties` + `application-dev.properties`), lo que ejecuta `DataLoader` y habilita la consola H2 para inspeccionar tablas y auditoría:
 
-### 2. Acceso a la Plataforma
-*   **Panel de Control Web (Frontend):** Ingrese en su navegador a `http://localhost:8080/` para ver e interactuar con el Libro de Registro vintage del almacén.
-*   **Consola de Administración de Base de Datos (H2 Console):**
-    *   **URL:** `http://localhost:8080/h2-console`
-    *   **JDBC URL:** `jdbc:h2:mem:menudb`
-    *   **Usuario:** `sa`
-    *   **Contraseña:** *(Dejar vacío)*
+* **Aplicación web:** `http://localhost:8080/`
+* **Consola H2:** `http://localhost:8080/h2-console`
+  * **JDBC URL:** `jdbc:h2:mem:menudb;DB_CLOSE_ON_EXIT=FALSE`
+  * **Usuario:** `sa` | **Contraseña:** *(vacía)*
 
----
+### Ejecutar la suite de tests
+```powershell
+.\gradlew.bat test
+```
 
-## Endpoints de la API REST
-
-Los controladores heredan de un controlador genérico `BaseControllerImpl`, lo que expone de forma estandarizada los siguientes endpoints bajo la raíz `/api/v1/`:
-
-| Recurso | Método | Ruta | Descripción |
-| :--- | :--- | :--- | :--- |
-| **Ingredientes** | `GET` | `/api/v1/ingredientes` | Recupera el listado completo de ingredientes registrados. |
-| | `GET` | `/api/v1/ingredientes/paged` | Recupera el listado de ingredientes paginado. |
-| | `GET` | `/api/v1/ingredientes/{id}` | Recupera los detalles de un ingrediente por su ID único. |
-| | `POST` | `/api/v1/ingredientes` | Registra un ingrediente (autoliga a la Despensa #1). |
-| | `PUT` | `/api/v1/ingredientes/{id}` | Actualiza datos o peso neto de un ingrediente. |
-| | `DELETE` | `/api/v1/ingredientes/{id}` | Remueve de manera permanente el registro del ingrediente. |
-| **Gerentes** | `GET` | `/api/v1/gerentes` | Recupera la nómina de administradores del negocio. |
-| **Despensas** | `GET` | `/api/v1/despensas` | Recupera el listado de almacenes/despensas físicas. |
-| | `POST` | `/api/v1/despensas` | Registra una nueva despensa en el sistema. |
-
----
-
-## Notas Técnicas y Decisiones de Diseño
-
-### 1. Arquitectura Genérica Reutilizable (Base Pattern)
-Con el objetivo de maximizar el principio DRY (*Don't Repeat Yourself*), el backend implementa una estructura hereditaria de base:
-*   `Base`: `@MappedSuperclass` que unifica los identificadores de tipo `Long`.
-*   `BaseRepository<E, ID>`: Repositorio intermedio que hereda de `JpaRepository`.
-*   `BaseServiceImpl<E, ID>`: Implementación abstracta que provee la lógica transaccional genérica de CRUD.
-*   `BaseControllerImpl<E, S, ID>`: Controlador REST abstracto que mapea automáticamente los verbos HTTP a las acciones de servicio.
-
-Esto permite que añadir nuevos módulos del dominio (como recetas o pedidos) solo requiera crear las clases y extender las bases correspondientes, reduciendo el código repetitivo en más de un 70%.
-
-### 2. Mapeo de Herencia en Base de Datos (Joined Strategy)
-Para modelar las jerarquías de clases en la base de datos relacional, se empleó la estrategia `@Inheritance(strategy = InheritanceType.JOINED)` en:
-*   **Persona / Empleado / Gerente / Chef / Mesero / Cliente:** Se genera una tabla física para cada clase. Las tablas hijas comparten la clave primaria con la tabla padre `personas` mediante una llave foránea restrictiva, preservando la normalización y optimizando el espacio al evitar columnas nulas.
-*   **Alimento / PlatoFuerte / Bebida / Postres / Adicionales:** Permite mantener un catálogo unificado de oferta gastronómica comercial en la tabla `alimento` a la par de guardar las especificidades de cada subclase en su respectiva tabla relacional.
-
-### 3. Registro Histórico de Auditoría (Hibernate Envers)
-Las entidades críticas (`Persona`, `Gerente`, `Despensa`, `Ingrediente`) están marcadas con `@Audited`. Hibernate Envers intercepta cada inserción, actualización o borrado físico y guarda de forma indeleble una captura del estado en tablas espejo de auditoría (ej: `ingredientes_aud`), vinculándolas con la transacción mapeada en la tabla `REVISION_INFO` mediante un `CustomRevisionListener` que añade marcas temporales precisas.
-
-### 4. Flujo Automatizado de Inicialización (DataLoader)
-Al levantar el sistema por primera vez, el componente `DataLoader` (que implementa `CommandLineRunner`) evalúa la base de datos H2 en memoria. Si está vacía, procede a poblarla automáticamente creando:
-1.  Un **Gerente administrativo** por defecto: `"Juan Pérez"` (usuario `juan` / contraseña `1234`).
-2.  Una **Despensa principal** vinculada a dicho gerente.
-3.  Un inventario base de **3 Ingredientes iniciales**: `"Sal"` (10 kg), `"Pimienta"` (5 kg), y `"Aceite de Oliva"` (8 kg).
-
-Esto garantiza que la aplicación web funcione de inmediato al ser clonada.
-
-### 5. Validaciones Robustas en Capa Cliente
-El frontend incluye reglas estrictas de lógica para impedir inconsistencias antes de despachar peticiones de red al servidor:
-*   **Prevención de Duplicados:** Almacena un caché de nombres cargados y rechaza registros repetidos (ignora mayúsculas y minúsculas).
-*   **Filtros Sintácticos:** Valida que el nombre de un ingrediente no consista exclusivamente en números, permitiendo nombres descriptivos con números (ej: *"Harina 0000"*).
-*   **Integridad de Stock:** Excluye de forma activa cualquier símbolo o carácter no numérico del campo de stock, asegurando que solo se despachen enteros positivos al backend.
+Incluye tests de carga de contexto, endpoints REST con `MockMvc` (creación, validaciones `400`, integridad de `PUT /{id}` / `404`, no exposición de `contrasenia`) y verificación de revisiones históricas con `AuditReader` de Hibernate Envers.

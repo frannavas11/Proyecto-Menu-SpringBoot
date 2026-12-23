@@ -2,7 +2,7 @@ package com.poo.proyectomenunavas.controllers;
 
 import com.poo.proyectomenunavas.entities.Base;
 import com.poo.proyectomenunavas.services.BaseServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,62 +10,49 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.Serializable;
 
-public abstract class BaseControllerImpl<E extends Base, S extends BaseServiceImpl<E, ID>, ID extends Serializable> implements BaseController<E, ID> {
+public abstract class BaseControllerImpl<E extends Base, S extends BaseServiceImpl<E, ID>, ID extends Serializable>
+        implements BaseController<E, ID> {
 
-    @Autowired
-    protected S servicio;
+    protected final S servicio;
+
+    protected BaseControllerImpl(S servicio) {
+        this.servicio = servicio;
+    }
 
     @GetMapping("")
-    public ResponseEntity<?> getAll() {
-        try {
-            return ResponseEntity.status(HttpStatus.OK).body(servicio.findAll());
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> getAll() throws Exception {
+        return ResponseEntity.ok(servicio.findAll());
     }
 
     @GetMapping("/paged")
-    public ResponseEntity<?> getAll(Pageable pageable) {
-        try {
-            return ResponseEntity.status(HttpStatus.OK).body(servicio.findAll(pageable));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> getAll(Pageable pageable) throws Exception {
+        return ResponseEntity.ok(servicio.findAll(pageable));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getOne(@PathVariable ID id) {
-        try {
-            return ResponseEntity.status(HttpStatus.OK).body(servicio.findById(id));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> getOne(@PathVariable ID id) throws Exception {
+        return ResponseEntity.ok(servicio.findById(id));
     }
 
     @PostMapping("")
-    public ResponseEntity<?> save(@RequestBody E entity) {
-        try {
-            return ResponseEntity.status(HttpStatus.OK).body(servicio.save(entity));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> save(@Valid @RequestBody E entity) throws Exception {
+        return ResponseEntity.status(HttpStatus.CREATED).body(servicio.save(entity));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable ID id, @RequestBody E entity) {
-        try {
-            return ResponseEntity.status(HttpStatus.OK).body(servicio.update(id, entity));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> update(@PathVariable ID id, @Valid @RequestBody E entity) throws Exception {
+        return ResponseEntity.ok(servicio.update(id, entity));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable ID id) {
-        try {
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).body(servicio.delete(id));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("{\"error\":\"Error, por favor intente más tarde.\"}");
-        }
+    @Override
+    public ResponseEntity<?> delete(@PathVariable ID id) throws Exception {
+        servicio.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
