@@ -15,7 +15,7 @@ Aplicación web full-stack en **Java 17** y **Spring Boot** para la gestión de 
 - **Herencia Relacional (`JOINED`):** modelado normalizado para la jerarquía de `Persona` (`Empleado`, `Gerente`, `Chef`, `Mesero`, `Cliente`) y `Alimento` (`PlatoFuerte`, `Bebida`, `Postres`, `Adicionales`).
 - **Trazabilidad con Hibernate Envers:** las entidades críticas están anotadas con `@Audited`, registrando cada inserción, modificación y borrado en tablas espejo (`*_aud`) vinculadas a `REVISION_INFO` (con marca temporal y `REVISION_ACTOR` vía `CustomRevisionListener`).
 - **Endurecimiento de seguridad y validaciones:**
-  - `contrasenia` protegida con `@JsonProperty(access = WRITE_ONLY)` y `@NotAudited` (no se expone en API ni se replica en tablas de auditoría).
+  - `contrasenia` protegida con `@JsonProperty(access = WRITE_ONLY)` y `@NotAudited` (no se expone en API ni se replica en tablas de auditoría), y hasheada con `BCryptPasswordEncoder` (`spring-security-crypto`) en el seed de desarrollo (`DataLoader`).
   - Validación en backend con `@Valid`, `@NotBlank`, `@Min(0)` y `@Pattern` en `Ingrediente`.
   - Fix de integridad/IDOR en `BaseServiceImpl.update()` forzando el `id` de la ruta.
   - Manejo centralizado de errores con `GlobalExceptionHandler` (`@RestControllerAdvice`).

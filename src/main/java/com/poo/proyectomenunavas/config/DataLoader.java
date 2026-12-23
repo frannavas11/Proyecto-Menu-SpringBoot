@@ -10,24 +10,24 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HexFormat;
 
 @Component
 @Profile("dev")
 public class DataLoader implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataLoader.class);
+    // Credencial únicamente para seed local de desarrollo (perfil dev).
+    // Se hashea con BCrypt (salt aleatorio); en producción debe integrarse con Spring Security/Argon2id o BCrypt.
     private static final String DEMO_PASSWORD_SEED = "demo-gerente-local";
 
     private final GerenteRepository gerenteRepository;
     private final DespensaRepository despensaRepository;
     private final IngredienteRepository ingredienteRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public DataLoader(GerenteRepository gerenteRepository,
                       DespensaRepository despensaRepository,
@@ -46,7 +46,7 @@ public class DataLoader implements CommandLineRunner {
             gerente.setTelefono("261-456789");
             gerente.setCorreo("juan.perez@restaurant.com");
             gerente.setUsuario("juan");
-            gerente.setContrasenia(hashDemoPassword(DEMO_PASSWORD_SEED));
+            gerente.setContrasenia(passwordEncoder.encode(DEMO_PASSWORD_SEED));
             gerente = gerenteRepository.save(gerente);
 
             Despensa despensa = new Despensa();
@@ -77,16 +77,6 @@ public class DataLoader implements CommandLineRunner {
 
             log.info("Datos iniciales de desarrollo cargados: Gerente '{}', Despensa (ID {}) y 3 ingredientes.",
                     gerente.getNombre(), despensa.getId());
-        }
-    }
-
-    private String hashDemoPassword(String raw) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(raw.getBytes(StandardCharsets.UTF_8));
-            return "{sha256}" + HexFormat.of().formatHex(hash);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("Algoritmo SHA-256 no disponible en la JVM", e);
         }
     }
 }
