@@ -27,3 +27,32 @@ Aplicación web full-stack en **Java 17** y **Spring Boot** para la gestión de 
 # Ejecutar la aplicación
 ./gradlew bootRun      # Linux / macOS
 .\gradlew.bat bootRun  # Windows
+```
+
+- **App web:** `http://localhost:8080/`
+- **Consola H2:** `http://localhost:8080/h2-console`
+  - **JDBC URL:** `jdbc:h2:mem:menudb`
+  - **Usuario:** `sa` | **Contraseña:** *(vacío)*
+
+Para inspeccionar el historial de auditoría después de crear o editar un ingrediente:
+```sql
+SELECT * FROM REVISION_INFO;
+SELECT * FROM INGREDIENTES_AUD;
+```
+
+## Tests de integración
+```bash
+.\gradlew.bat test
+```
+La suite incluye **6 tests en verde**:
+1. Carga de contexto de Spring Boot (`contextLoads`).
+2. Creación válida de ingrediente (`201 Created`).
+3. Rechazo de datos inválidos (`400 Bad Request` para stock negativo o nombre numérico).
+4. Integridad de `PUT /{id}` y respuesta `404` ante registros inexistentes.
+5. Verificación de que `GET /api/v1/gerentes` no expone `contrasenia`.
+6. Verificación de revisiones históricas en Hibernate Envers (`AuditReader`) al crear y modificar un ingrediente.
+
+## Endpoints principales (API REST)
+- `/api/v1/ingredientes` — CRUD completo + `/paged`
+- `/api/v1/despensas` — CRUD completo
+- `/api/v1/gerentes` — CRUD completo (sin exposición de credenciales)
